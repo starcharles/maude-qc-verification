@@ -1,0 +1,666 @@
+load ../../../src/common/vect.maude
+load ../../../src/circuits/ctrl-n-swap/ctrl-n-swap.maude
+
+--- 1-bit swap
+red (ctrlNSwap(0, 1, 2) x (vect(0) (x) vect(0) (x) vect(0))) == vect(0) (x) vect(0) (x) vect(0) .
+red (ctrlNSwap(0, 1, 2) x (vect(0) (x) vect(0) (x) vect(1))) == vect(0) (x) vect(0) (x) vect(1) .
+red (ctrlNSwap(0, 1, 2) x (vect(0) (x) vect(1) (x) vect(0))) == vect(0) (x) vect(1) (x) vect(0) .
+red (ctrlNSwap(0, 1, 2) x (vect(0) (x) vect(1) (x) vect(1))) == vect(0) (x) vect(1) (x) vect(1) .
+red (ctrlNSwap(0, 1, 2) x (vect(1) (x) vect(0) (x) vect(0))) == vect(1) (x) vect(0) (x) vect(0) .
+red (ctrlNSwap(0, 1, 2) x (vect(1) (x) vect(0) (x) vect(1))) == vect(1) (x) vect(1) (x) vect(0) .
+red (ctrlNSwap(0, 1, 2) x (vect(1) (x) vect(1) (x) vect(0))) == vect(1) (x) vect(0) (x) vect(1) .
+red (ctrlNSwap(0, 1, 2) x (vect(1) (x) vect(1) (x) vect(1))) == vect(1) (x) vect(1) (x) vect(1) .
+
+--- 2-bit swap
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(0) (x) vect(0 0) (x) vect(0 0))) == vect(0) (x) vect(0 0) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(0) (x) vect(0 0) (x) vect(0 1))) == vect(0) (x) vect(0 1) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(0) (x) vect(0 0) (x) vect(1 0))) == vect(0) (x) vect(1 0) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(0) (x) vect(0 0) (x) vect(1 1))) == vect(0) (x) vect(1 1) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(1) (x) vect(0 0) (x) vect(0 0))) == vect(1) (x) vect(0 0) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(1) (x) vect(0 0) (x) vect(0 1))) == vect(1) (x) vect(0 1) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(1) (x) vect(0 0) (x) vect(1 0))) == vect(1) (x) vect(1 0) (x) vect(0 0) .
+red (ctrlNSwap(0, 1 2, 3 4) x (vect(1) (x) vect(0 0) (x) vect(1 1))) == vect(1) (x) vect(1 1) (x) vect(0 0) .
+
+*** --- 3-bit swap
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 0) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 0) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 0) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 0) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 0 1) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 0 1) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(0 1 1) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(0 0 0))) == vect(1) (x) vect(0 0 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(1 0 0))) == vect(1) (x) vect(1 0 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(0 1 0))) == vect(1) (x) vect(0 1 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(1 1 0))) == vect(1) (x) vect(1 1 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(0 0 1))) == vect(1) (x) vect(0 0 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(1 0 1))) == vect(1) (x) vect(1 0 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(0 1 1))) == vect(1) (x) vect(0 1 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(1) (x)vect(1 1 1) (x) vect(1 1 1))) == vect(1) (x) vect(1 1 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(0 0 0))) == vect(0) (x) vect(0 0 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(1 0 0))) == vect(0) (x) vect(0 0 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(0 1 0))) == vect(0) (x) vect(0 0 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(1 1 0))) == vect(0) (x) vect(0 0 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(0 0 1))) == vect(0) (x) vect(0 0 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(1 0 1))) == vect(0) (x) vect(0 0 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(0 1 1))) == vect(0) (x) vect(0 0 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 0) (x) vect(1 1 1))) == vect(0) (x) vect(0 0 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(0 0 0))) == vect(0) (x) vect(1 0 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(1 0 0))) == vect(0) (x) vect(1 0 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(0 1 0))) == vect(0) (x) vect(1 0 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(1 1 0))) == vect(0) (x) vect(1 0 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(0 0 1))) == vect(0) (x) vect(1 0 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(1 0 1))) == vect(0) (x) vect(1 0 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(0 1 1))) == vect(0) (x) vect(1 0 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 0) (x) vect(1 1 1))) == vect(0) (x) vect(1 0 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(0 0 0))) == vect(0) (x) vect(0 1 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(1 0 0))) == vect(0) (x) vect(0 1 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(0 1 0))) == vect(0) (x) vect(0 1 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(1 1 0))) == vect(0) (x) vect(0 1 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(0 0 1))) == vect(0) (x) vect(0 1 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(1 0 1))) == vect(0) (x) vect(0 1 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(0 1 1))) == vect(0) (x) vect(0 1 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 0) (x) vect(1 1 1))) == vect(0) (x) vect(0 1 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(0 0 0))) == vect(0) (x) vect(1 1 0) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(1 0 0))) == vect(0) (x) vect(1 1 0) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(0 1 0))) == vect(0) (x) vect(1 1 0) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(1 1 0))) == vect(0) (x) vect(1 1 0) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(0 0 1))) == vect(0) (x) vect(1 1 0) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(1 0 1))) == vect(0) (x) vect(1 1 0) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(0 1 1))) == vect(0) (x) vect(1 1 0) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 0) (x) vect(1 1 1))) == vect(0) (x) vect(1 1 0) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(0 0 0))) == vect(0) (x) vect(0 0 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(1 0 0))) == vect(0) (x) vect(0 0 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(0 1 0))) == vect(0) (x) vect(0 0 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(1 1 0))) == vect(0) (x) vect(0 0 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(0 0 1))) == vect(0) (x) vect(0 0 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(1 0 1))) == vect(0) (x) vect(0 0 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(0 1 1))) == vect(0) (x) vect(0 0 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 0 1) (x) vect(1 1 1))) == vect(0) (x) vect(0 0 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(0 0 0))) == vect(0) (x) vect(1 0 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(1 0 0))) == vect(0) (x) vect(1 0 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(0 1 0))) == vect(0) (x) vect(1 0 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(1 1 0))) == vect(0) (x) vect(1 0 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(0 0 1))) == vect(0) (x) vect(1 0 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(1 0 1))) == vect(0) (x) vect(1 0 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(0 1 1))) == vect(0) (x) vect(1 0 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 0 1) (x) vect(1 1 1))) == vect(0) (x) vect(1 0 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(0 0 0))) == vect(0) (x) vect(0 1 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(1 0 0))) == vect(0) (x) vect(0 1 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(0 1 0))) == vect(0) (x) vect(0 1 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(1 1 0))) == vect(0) (x) vect(0 1 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(0 0 1))) == vect(0) (x) vect(0 1 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(1 0 1))) == vect(0) (x) vect(0 1 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(0 1 1))) == vect(0) (x) vect(0 1 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(0 1 1) (x) vect(1 1 1))) == vect(0) (x) vect(0 1 1) (x) vect(1 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(0 0 0))) == vect(0) (x) vect(1 1 1) (x) vect(0 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(1 0 0))) == vect(0) (x) vect(1 1 1) (x) vect(1 0 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(0 1 0))) == vect(0) (x) vect(1 1 1) (x) vect(0 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(1 1 0))) == vect(0) (x) vect(1 1 1) (x) vect(1 1 0) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(0 0 1))) == vect(0) (x) vect(1 1 1) (x) vect(0 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(1 0 1))) == vect(0) (x) vect(1 1 1) (x) vect(1 0 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(0 1 1))) == vect(0) (x) vect(1 1 1) (x) vect(0 1 1) .
+*** red (ctrlMultiSwap(3) x (vect(0) (x)vect(1 1 1) (x) vect(1 1 1))) == vect(0) (x) vect(1 1 1) (x) vect(1 1 1) .
+
+*** --- 4-bit swap
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 0) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 0 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 0 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 0 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 0 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 0 1 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 0 1 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(0 1 1 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 0 0 0))) == vect(1) (x) vect(0 0 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 0 0 0))) == vect(1) (x) vect(1 0 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 1 0 0))) == vect(1) (x) vect(0 1 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 1 0 0))) == vect(1) (x) vect(1 1 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 0 1 0))) == vect(1) (x) vect(0 0 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 0 1 0))) == vect(1) (x) vect(1 0 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 1 1 0))) == vect(1) (x) vect(0 1 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 1 1 0))) == vect(1) (x) vect(1 1 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 0 0 1))) == vect(1) (x) vect(0 0 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 0 0 1))) == vect(1) (x) vect(1 0 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 1 0 1))) == vect(1) (x) vect(0 1 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 1 0 1))) == vect(1) (x) vect(1 1 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 0 1 1))) == vect(1) (x) vect(0 0 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 0 1 1))) == vect(1) (x) vect(1 0 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(0 1 1 1))) == vect(1) (x) vect(0 1 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(1) (x)vect(1 1 1 1) (x) vect(1 1 1 1))) == vect(1) (x) vect(1 1 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 0 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 0 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 1 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 1 0 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 0 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 0 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 1 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 0) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 1 1 0) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 0 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 0 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 0 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 0 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 0 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 1 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 0 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 1 0 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 0 1 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 0 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 0 1 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 0 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(0 1 1 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(0 1 1 1) (x) vect(1 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 0 0 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 0 0 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 0 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 1 0 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 1 0 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 1 0 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 0 1 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 0 1 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 0 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 1 1 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 1 1 0))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 1 1 0) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 0 0 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 0 0 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 0 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 1 0 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 1 0 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 1 0 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 0 1 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 0 1 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 0 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(0 1 1 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(0 1 1 1) .
+*** red (ctrlMultiSwap(4) x (vect(0) (x)vect(1 1 1 1) (x) vect(1 1 1 1))) == vect(0) (x) vect(1 1 1 1) (x) vect(1 1 1 1) .

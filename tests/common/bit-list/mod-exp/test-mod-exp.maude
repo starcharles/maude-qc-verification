@@ -1,0 +1,53 @@
+load ../../../../src/common/bit-list.maude
+
+
+--- bmod-exp: (base, exp, modulus) -> (base ^ exp) mod modulus
+
+red bmod-exp(0, 0, 1) == 0 .
+red bmod-exp(0, 1, 1) == 0 .
+red bmod-exp(1, 0, 1) == 0 .
+red bmod-exp(1, 1, 1) == 0 .
+
+red bmod-exp(0 0, 0 0, 1 0) == 0 0 .
+red bmod-exp(0 0, 1 0, 1 0) == 0 0 .
+red bmod-exp(0 0, 0 1, 1 0) == 0 0 .
+red bmod-exp(0 0, 1 1, 1 0) == 0 0 .
+
+red bmod-exp(0 1, 0 0, 1 0) == 0 1 .
+red bmod-exp(0 1, 1 0, 1 0) == 0 1 .
+red bmod-exp(0 1, 0 1, 1 0) == 0 1 .
+red bmod-exp(0 1, 1 1, 1 0) == 0 1 .
+
+red bmod-exp(1 0, 0 0, 1 0) == 0 1 .
+red bmod-exp(1 0, 0 1, 1 0) == 0 0 .
+red bmod-exp(1 0, 1 0, 1 0) == 0 0 .
+red bmod-exp(1 0, 1 1, 1 0) == 0 0 .
+
+red bmod-exp(1 1, 0 0, 1 0) == 0 1 .
+red bmod-exp(1 1, 0 1, 1 0) == 0 1 .
+red bmod-exp(1 1, 1 0, 1 0) == 0 1 .
+red bmod-exp(1 1, 1 1, 1 0) == 0 1 .
+
+red bmod-exp(0 0, 0 0, 1 1) == 0 0 .
+red bmod-exp(0 0, 1 0, 1 1) == 0 0 .
+red bmod-exp(0 0, 0 1, 1 1) == 0 0 .
+red bmod-exp(0 0, 1 1, 1 1) == 0 0 .
+
+red bmod-exp(0 1, 0 0, 1 1) == 0 1 .
+red bmod-exp(0 1, 1 0, 1 1) == 0 1 .
+red bmod-exp(0 1, 0 1, 1 1) == 0 1 .
+red bmod-exp(0 1, 1 1, 1 1) == 0 1 .
+
+red bmod-exp(1 0, 0 0, 1 1) == 0 1 .
+red bmod-exp(1 0, 0 1, 1 1) == 1 0 .
+red bmod-exp(1 0, 1 0, 1 1) == 0 1 .
+red bmod-exp(1 0, 1 1, 1 1) == 1 0 .
+
+red bmod-exp(1 1, 0 0, 1 1) == 0 1 .
+red bmod-exp(1 1, 0 1, 1 1) == 0 0 .
+red bmod-exp(1 1, 1 0, 1 1) == 0 0 .
+red bmod-exp(1 1, 1 1, 1 1) == 0 0 .
+
+
+--- -2^(1) mod 3 = 1
+red bmod-exp(1 1, 1 1, 1 1) == 0 0 .

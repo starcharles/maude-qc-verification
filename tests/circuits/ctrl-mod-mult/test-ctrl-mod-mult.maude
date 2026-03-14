@@ -1,0 +1,78 @@
+load ../../../src/circuits/ctrl-mod-mult/ctrl-mod-mult.maude
+load ../../../src/common/vect.maude
+
+fmod TEST_CTRL-MOD-MULT is
+    pr CTRL-MOD-MULT .
+
+    --- test util function for ctrl-mod-mult
+    --- N: number of qubits of |x>
+    --- CTRL: control qubit value (0 or 1)
+    --- ABL: Bitlist for `a` (BL = (1 0 1) for a=3)
+    --- XBL: Bitlist for |x> (XBL = (1 0 1) for x=3)
+    --- NBL: Bitlist for |N> (NBL = (1 0 1) for N=3)
+    op test-ctrl-mod-mult : Nat Bit BitList BitList BitList -> Bool .
+    op getVect : Nat Bit BitList BitList BitList -> Vect .
+    op expected : Nat Bit BitList BitList BitList -> Vect .
+    op mod-mult : Nat Bit BitList BitList BitList -> BitList .
+
+    --- variables
+    var CTRL : Bit .
+    var BL : BitList .
+    vars N X0 ANC0 : Nat .
+    vars XL OUTLIST NL ANCLIST1 ANCLIST2 : NatList .
+
+    vars ABL XBL NBL : BitList .
+
+    eq expected(N, CTRL, ABL, XBL, NBL) = 
+        if isZero(CTRL) then
+            vect(CTRL) (x) vect(rev(XBL)) (x) vect(rev(XBL)) (x) vect(rev(NBL)) (x) vect(pad(0, N + 4, 0))
+        else
+            vect(CTRL) (x) vect(rev(XBL)) (x) vect(rev(bmod*(ABL, XBL, NBL))) (x) vect(rev(NBL)) (x) vect(pad(0, N + 4, 0))
+        fi .        
+
+    eq [test-ctrl-mod-mult] : test-ctrl-mod-mult(N, CTRL, ABL, XBL, NBL) = 
+        (
+            ctrl-mod-mult(
+                0, 
+                nList(1, N),
+                nList(N + 1, 2 * N),
+                nList(2 * N + 1, 3 * N),
+                (3 * N + 1) nList(3 * N + 2, 4 * N + 1) nList(4 * N + 2, 4 * N + 4),
+                ABL,
+                NBL
+            ) x 
+                vect(CTRL) (x) vect(rev(XBL)) (x) vect(pad(0, N, 0)) (x) vect(pad(0, N, 0)) (x) vect(pad(0, N + 4, 0))) 
+            == 
+                expected(N, CTRL, ABL, XBL, NBL) .
+    
+    eq [getVect] : getVect(N, CTRL, ABL, XBL, NBL) = 
+            (ctrl-mod-mult(
+                0, 
+                nList(1, N),
+                nList(N + 1, 2 * N),
+                nList(2 * N + 1, 3 * N),
+                (3 * N + 1) nList(3 * N + 2, 4 * N + 1) nList(4 * N + 2, 4 * N + 4),
+                ABL,
+                NBL
+            ) x 
+                vect(CTRL) (x) vect(rev(XBL)) (x) vect(pad(0, N, 0)) (x) vect(pad(0, N, 0)) (x) vect(pad(0, N + 4, 0))) .
+endfm
+
+red test-ctrl-mod-mult(1, 0, 0, 0, 1) .
+red test-ctrl-mod-mult(1, 0, 0, 1, 1) .
+red test-ctrl-mod-mult(1, 0, 1, 0, 1) .
+red test-ctrl-mod-mult(1, 0, 1, 1, 1) .
+red test-ctrl-mod-mult(1, 1, 0, 0, 1) .
+red test-ctrl-mod-mult(1, 1, 0, 1, 1) .
+red test-ctrl-mod-mult(1, 1, 1, 0, 1) .
+red test-ctrl-mod-mult(1, 1, 1, 1, 1) .
+
+--- eq [test-ctrl-mod-mult] : test-ctrl-mod-mult(N, CTRL, ABL, XBL, NBL) = 
+red test-ctrl-mod-mult(2, 0, 1 0, 0 0, 1 1) .
+red test-ctrl-mod-mult(2, 0, 1 0, 0 1, 1 1) .
+red test-ctrl-mod-mult(2, 0, 1 0, 1 0, 1 1) .
+red test-ctrl-mod-mult(2, 0, 1 0, 1 1, 1 1) .
+red getVect(2, 0, 1 0, 0 0, 1 1) .
+red getVect(2, 0, 1 0, 0 1, 1 1) .
+red getVect(2, 0, 1 0, 1 0, 1 1) .
+red getVect(2, 0, 1 0, 1 1, 1 1) .

@@ -1,0 +1,25 @@
+\documentclass[border=2px]{standalone}
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{graphicx}
+
+\begin{document}
+\scalebox{1.0}{
+\Qcircuit @C=1.0em @R=0.8em @!R { \\
+                \nghost{{q}_{0} :  } & \lstick{{q}_{0} :  } & \ctrl{1} & \qw & \ctrl{1} & \qw & \qw\\
+                \nghost{{q}_{1} :  } & \lstick{{q}_{1} :  } & \ctrl{11} & \qw & \ctrl{11} & \qw & \qw\\
+                \nghost{{q}_{2} :  } & \lstick{{q}_{2} :  } & \qw & \multigate{12}{\mathrm{CtrlModAdd}}_<<<{1} & \qw & \qw & \qw\\
+                \nghost{{q}_{3} :  } & \lstick{{q}_{3} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{2} & \qw & \qw & \qw\\
+                \nghost{{q}_{4} :  } & \lstick{{q}_{4} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{3} & \qw & \qw & \qw\\
+                \nghost{{q}_{5} :  } & \lstick{{q}_{5} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{4} & \qw & \qw & \qw\\
+                \nghost{{q}_{6} :  } & \lstick{{q}_{6} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{5} & \qw & \qw & \qw\\
+                \nghost{{q}_{7} :  } & \lstick{{q}_{7} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{6} & \qw & \qw & \qw\\
+                \nghost{{q}_{8} :  } & \lstick{{q}_{8} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{7} & \qw & \qw & \qw\\
+                \nghost{{q}_{9} :  } & \lstick{{q}_{9} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{8} & \qw & \qw & \qw\\
+                \nghost{{q}_{10} :  } & \lstick{{q}_{10} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{9} & \qw & \qw & \qw\\
+                \nghost{{q}_{11} :  } & \lstick{{q}_{11} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{10} & \qw & \qw & \qw\\
+                \nghost{{q}_{12} :  } & \lstick{{q}_{12} :  } & \targ & \ghost{\mathrm{CtrlModAdd}}_<<<{0} & \targ & \qw & \qw\\
+                \nghost{{q}_{13} :  } & \lstick{{q}_{13} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{11} & \qw & \qw & \qw\\
+                \nghost{{q}_{14} :  } & \lstick{{q}_{14} :  } & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{12} & \qw & \qw & \qw\\
+\\ }}
+\end{document}

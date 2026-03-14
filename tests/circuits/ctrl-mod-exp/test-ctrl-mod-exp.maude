@@ -1,0 +1,83 @@
+load ../../../src/circuits/ctrl-mod-exp/ctrl-mod-exp.maude
+load ../../../src/common/vect.maude
+load ../../../src/common/bit-list.maude
+load ../../../src/common/nat-list.maude
+
+fmod TEST_CTRL-MOD-EXP is
+    pr CTRL-MOD-EXP .
+    pr BITLIST .
+    pr NATLIST .
+
+    ops zero one : -> Vect .
+
+    eq zero = vect(0) .
+    eq one = vect(1) .
+
+    --- variables
+    var CTRL : Bit .
+    var BL : BitList .
+    vars N X0 ANC0 : Nat .
+    vars XL OUTLIST NL ANCLIST1 ANCLIST2 : NatList .
+    vars ABL XBL NBL : BitList .
+
+
+endfm
+
+--- [N=1] tests: a^x mod N
+--- |ctrl>|x>|1>|0>|N>|ancilla>
+
+*** --- ctrl=0,a = 1, x = 1
+*** red (ctrl-mod-exp(0, 1, 2, 3, 4, nList(5, 5 + 5), 1, 1) 
+***         x zero (x) one (x) one (x) zero (x) zero (x) vect(pad(0, 6, 0))) 
+***     == zero(x) vect(1 0 1 0) (x) vect(pad(0, 6, 0)) .
+
+*** --- ctrl=1,a = 1, x = 1 -> a^1 mod 1 = 0
+*** red (ctrl-mod-exp(0, 1, 2, 3, 4, nList(5, 5 + 5), 1, 1) 
+***         x one (x) one (x) one (x) zero (x) zero (x) vect(pad(0, 6, 0))) 
+***         == one(x) vect(1 0 0 1) (x) vect(pad(0, 6, 0)) .
+
+
+--- N = 2
+--- |ctrl>|x>|1>|0>|N>|ancilla>
+--- ctrl=0,a = 1, x = 1 , N = 2
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 0 1, 1 0) 
+        x zero (x) vect(1 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == zero (x) vect(1 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+--- ctrl=0,a = 1, x = 2 , N = 2
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 0 1, 1 1) 
+        x zero (x) vect(0 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == zero (x) vect(0 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+--- ctrl=0,a = 1, x = 3 , N = 2
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 0 1, 1 1) 
+        x zero (x) vect(1 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == zero (x) vect(1 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+
+--- ctrl=1,a = 1, x = 1 , N = 2
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 1 1, 1 0) 
+        x one (x) vect(1 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == one (x) vect(1 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+--- ctrl=1,a = 1, x = 2 , N = 2
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 0 1, 1 1) 
+        x one (x) vect(0 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == one (x) vect(0 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+--- ctrl=1,a = 1, x = 3 , N = 2
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 0 1, 1 1) 
+        x one (x) vect(1 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == one (x) vect(1 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+ --- ctrl=1,a = 0, x = 0, N = 3
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 0 0, 1 1) 
+         x one (x) vect(0 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+         == one (x) vect(0 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+
+--- ctrl=1,a = 2, x = 1, N = 3(a^x mod N = 2^1 mod 3 = 2)
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 1 0, 1 1) 
+        x one (x) vect(1 0) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == one (x) vect(1 0) (x) vect(0 1) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+--- ctrl=1,a = 2, x = 2, N = 3(a^x mod N = 2^2 mod 3 = 1)
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 1 0, 1 1) 
+        x one (x) vect(0 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == one (x) vect(0 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .
+--- ctrl=1,a = 2, x = 3, N = 3(a^x mod N = 2^3 mod 3 = 2)
+red (ctrl-mod-exp(0, 1 2, 3 4, 5 6,7 8, nList(9, 9 + 6), 1 0, 1 1) 
+        x one (x) vect(1 1) (x) vect(1 0) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0))) 
+        == one (x) vect(1 1) (x) vect(0 1) (x) vect(0 0) (x) vect(0 0) (x) vect(pad(0, 7, 0)) .

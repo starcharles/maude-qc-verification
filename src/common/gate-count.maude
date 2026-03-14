@@ -1,0 +1,116 @@
+load ../qc.maude
+load ./nat-list.maude
+
+fmod GATE-COUNT is 
+    pr QC .
+    pr NATLIST .
+
+    op gate-count : Mat -> NatList .
+
+    --- gate-count returns a fixed-order NatList with counts for each gate.
+    --- Order (15 entries):
+    ---   (X Y Z H S T P0 P1 CX CY CZ SWAP CCX CCZ CSWAP)
+    ---
+    --- Example: if a Mat contains two X gates and one CX gate,
+    --- it returns: (2 0 0 0 0 0 0 0 1 0 0 0 0 0 0)
+    op gc : Mat -> NatList .
+    op zero-gate-counts : -> NatList .
+    op add-gate-counts : NatList NatList -> NatList .
+
+    vars M M1 M2 : Mat .
+    vars N N1 N2 N3 : Nat .
+    var  C : Cpx .
+    vars V : Vect .
+    vars CV : CoVect .
+
+    vars X1 Y1 Z1 H1 S1 T1 P01 P11 CX1 CY1 CZ1 SW1 CCX1 CCZ1 CSW1 : Nat .
+    vars X2 Y2 Z2 H2 S2 T2 P02 P12 CX2 CY2 CZ2 SW2 CCX2 CCZ2 CSW2 : Nat .
+
+    eq zero-gate-counts =
+        0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .
+
+    eq add-gate-counts(
+        X1 Y1 Z1 H1 S1 T1 P01 P11 CX1 CY1 CZ1 SW1 CCX1 CCZ1 CSW1,
+        X2 Y2 Z2 H2 S2 T2 P02 P12 CX2 CY2 CZ2 SW2 CCX2 CCZ2 CSW2
+    ) =
+        (X1 + X2)
+        (Y1 + Y2)
+        (Z1 + Z2)
+        (H1 + H2)
+        (S1 + S2)
+        (T1 + T2)
+        (P01 + P02)
+        (P11 + P12)
+        (CX1 + CX2)
+        (CY1 + CY2)
+        (CZ1 + CZ2)
+        (SW1 + SW2)
+        (CCX1 + CCX2)
+        (CCZ1 + CCZ2)
+        (CSW1 + CSW2)
+        .
+
+    --- public entry
+    eq gate-count(M) = gc(M) .
+
+    --- base cases: quantum gates
+    eq gc(X(N)) = 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .
+    eq gc(Y(N)) = 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 .
+    eq gc(Z(N)) = 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 .
+    eq gc(H(N)) = 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 .
+    eq gc(S(N)) = 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 .
+    eq gc(T(N)) = 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 .
+    eq gc(P0(N)) = 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 .
+    eq gc(P1(N)) = 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 .
+
+    eq gc(CX(N1, N2)) = 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 .
+    eq gc(CY(N1, N2)) = 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 .
+    eq gc(CZ(N1, N2)) = 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 .
+    eq gc(SWAP(N1, N2)) = 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 .
+
+    eq gc(CCX(N1, N2, N3)) = 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 .
+    eq gc(CCZ(N1, N2, N3)) = 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 .
+    eq gc(CSWAP(N1, N2, N3)) = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 .
+
+    --- composition / structure (just traverse)
+    eq gc(C . M) = gc(M) .
+    eq gc(M1 + M2) = add-gate-counts(gc(M1), gc(M2)) .
+    eq gc(M1 x M2) = add-gate-counts(gc(M1), gc(M2)) .
+    eq gc(M1 (x) M2) = add-gate-counts(gc(M1), gc(M2)) .
+    eq gc((M)^+) = gc(M) .
+
+    --- non-gate matrices (treated as 0 counts)
+    eq gc(I) = zero-gate-counts .
+    eq gc(I(N)) = zero-gate-counts .
+    eq gc(mO) = zero-gate-counts .
+    eq gc(|0><0|) = zero-gate-counts .
+    eq gc(|0><1|) = zero-gate-counts .
+    eq gc(|1><0|) = zero-gate-counts .
+    eq gc(|1><1|) = zero-gate-counts .
+    eq gc(V x CV) = zero-gate-counts .
+
+
+endfm
+
+--- ---------------------------------------------------------------------------
+--- Quick test with ctrl-add
+---
+--- NatList order (15 entries):
+---   (X Y Z H S T P0 P1 CX CY CZ SWAP CCX CCZ CSWAP)
+---
+--- How to run (example):
+---   load src/common/gate-count.maude
+---   load src/circuits/ctrl-add/ctrl-add.maude
+---
+---   fmod TMP-GC-CTRLADD is
+---     pr GATE-COUNT .
+---     pr CTRL-ADD .
+---   endfm
+---
+---   select TMP-GC-CTRLADD .
+---   red gate-count(ctrl-add(0, 1 2, 3 4, 5, 6)) .
+---
+--- Expected meaning of the result:
+---   The sample above reduces to CX=4 and CCX=7 (others 0), i.e.
+---     0 0 0 0 0 0 0 0 4 0 0 0 7 0 0
+--- ---------------------------------------------------------------------------

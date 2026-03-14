@@ -1,0 +1,21 @@
+\documentclass[border=2px]{standalone}
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{graphicx}
+\newcommand{\CUMA}{\mathrm{C\mbox{-}UMA}}
+
+\begin{document}
+\scalebox{1.0}{
+\Qcircuit @C=1.0em @R=0.8em @!R { \\
+                \nghost{{ctrl} :  } & \lstick{{ctrl} :  } & \qw & \qw & \qw & \ctrl{7} & \multigate{7}{\CUMA}_<<<{0} & \multigate{5}{\CUMA}_<<<{0} & \qw & \ctrl{1} & \qw & \qw\\
+                \nghost{{y\_0} :  } & \lstick{{y\_0} :  } & \ctrl{1} & \qw & \qw & \qw & \ghost{\CUMA} & \ghost{\CUMA} & \ctrl{1} & \targ & \qw & \qw\\
+                \nghost{{x\_0} :  } & \lstick{{x\_0} :  } & \ctrl{1} & \qw & \qw & \qw & \ghost{\CUMA} & \ghost{\CUMA} & \ctrl{1} & \ctrl{-1} & \qw & \qw\\
+                \nghost{{zero\_0} :  } & \lstick{{zero\_0} :  } & \targ & \multigate{2}{\mathrm{MAJ}}_<<<{0} & \qw & \qw & \ghost{\CUMA} & \ghost{\CUMA}_<<<{1} & \targ & \qw & \qw & \qw\\
+                \nghost{{y\_1} :  } & \lstick{{y\_1} :  } & \qw & \ghost{\mathrm{MAJ}}_<<<{1} & \qw & \qw & \ghost{\CUMA} & \ghost{\CUMA}_<<<{2} & \qw & \qw & \qw & \qw\\
+                \nghost{{x\_1} :  } & \lstick{{x\_1} :  } & \qw & \ghost{\mathrm{MAJ}}_<<<{2} & \multigate{2}{\mathrm{MAJ}}_<<<{0} & \qw & \ghost{\CUMA}_<<<{1} & \ghost{\CUMA}_<<<{3} & \qw & \qw & \qw & \qw\\
+                \nghost{{y\_2} :  } & \lstick{{y\_2} :  } & \qw & \qw & \ghost{\mathrm{MAJ}}_<<<{1} & \qw & \ghost{\CUMA}_<<<{2} & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{x\_2} :  } & \lstick{{x\_2} :  } & \qw & \qw & \ghost{\mathrm{MAJ}}_<<<{2} & \ctrl{1} & \ghost{\CUMA}_<<<{3} & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{zero\_1} :  } & \lstick{{zero\_1} :  } & \qw & \qw & \qw & \targ & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{\mathrm{{c} :  }} & \lstick{\mathrm{{c} :  }} & \lstick{/_{_{4}}} \cw & \cw & \cw & \cw & \cw & \cw & \cw & \cw & \cw & \cw\\
+\\ }}
+\end{document}

@@ -1,0 +1,12 @@
+load ../../qc.maude
+load ../../common/nat-list.maude
+load ../../common/bit-list.maude
+
+red CCX(0,1,2) x vect(0 0 0) == vect(0 0 0) .
+red CCX(0,1,2) x vect(0 0 1) == vect(0 0 1) .
+red CCX(0,1,2) x vect(0 1 0) == vect(0 1 0) .
+red CCX(0,1,2) x vect(0 1 1) == vect(0 1 1) .
+red CCX(0,1,2) x vect(1 0 0) == vect(1 0 0) .
+red CCX(0,1,2) x vect(1 0 1) == vect(1 0 1) .
+red CCX(0,1,2) x vect(1 1 0) == vect(1 1 1) .
+red CCX(0,1,2) x vect(1 1 1) == vect(1 1 0) .

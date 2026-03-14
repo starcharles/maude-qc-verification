@@ -1,0 +1,120 @@
+load ../../../src/circuits/ctrl-mod-add/ctrl-mod-add.maude
+load ../../../src/common/vect.maude
+
+fmod TEST_CTRL-MOD-ADD is
+    pr CTRL-MOD-ADD .
+    pr VECT .
+    pr NAT .
+
+    ops zero one carry-out ancilla : -> Vect .
+    ops modN1 modN1 modN2 modN3 : -> Vect .
+
+    eq zero = vect(0) .
+    eq one = vect(1) .
+    eq carry-out = vect(0) .
+    eq ancilla = vect(0 0) .
+
+    --- modulus N
+    eq modN1 = vect(1) .
+    eq modN2 = vect(1 1) .
+endfm
+
+--- check only for x,y < N (in x + y mod N). (if x,y >= N, the result is not correct)
+--- n=1,ctrl = 0, N=1(Do nothing)
+--- 0 + 0 mod 1
+red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x zero (x) vect(0) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0)) == zero (x) vect(0) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0) .
+*** --- 0 + 1 mod 1
+*** red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x zero (x) vect(0) (x) vect(1) (x) vect(0) (x) modN1 (x) vect(0 0)) == zero (x) vect(0) (x) vect(1) (x) vect(0) (x) modN1 (x) vect(0 0) .
+*** --- 1 + 0 mod 1
+*** red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x zero (x) vect(1) (x) vect(0) (x) vect(1) (x) modN1 (x) vect(0 0)) == zero (x) vect(1) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0) .
+*** --- 1 + 1 mod 1
+*** red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x zero (x) vect(1) (x) vect(1) (x) vect(0) (x) modN1 (x) vect(0 0)) == zero (x) vect(1) (x) vect(1) (x) vect(0) (x) modN1 (x) vect(0 0) .
+
+--- n=1,ctrl = 1, N=1
+--- 0 + 0 mod 1 = 0
+red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x one (x) vect(0) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0)) == one (x) vect(0) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0) .
+*** --- 0 + 1 mod 1 = 0
+*** red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x one (x) vect(0) (x) vect(1) (x) vect(0) (x) modN1 (x) vect(0 0)) == one (x) vect(0) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0) .
+*** --- 1 + 0 mod 1 = 0
+*** red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x one (x) vect(1) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0)) == one (x) vect(1) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0) .
+*** --- 1 + 1 mod 1 = 0
+*** red (ctrl-mod-add(0, 1, 2, 3, 4, 5 6) x one (x) vect(1) (x) vect(1) (x) vect(0) (x) modN1 (x) vect(0 0)) == one (x) vect(1) (x) vect(0) (x) vect(0) (x) modN1 (x) vect(0 0) .
+
+
+
+--- for n=2. all cases
+--- ctrl = 0 (do nothing)
+--- 0 + 0 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 0 + 1 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 0 + 2 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+--- 0 + 3 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 0) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 0) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla .
+
+
+--- 1 + 0 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 1 + 1 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 1 + 2 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+--- 1 + 3 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 0) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 0) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla .
+
+--- 2 + 0 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 2 + 1 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 2 + 2 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+--- 2 + 3 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(0 1) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(0 1) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla .
+
+--- 3 + 0 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 3 + 1 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 3 + 2 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+--- 3 + 3 
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (zero (x) vect(1 1) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == zero (x) vect(1 1) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla .
+
+--- ctrl = 1, N=3
+--- 0 + 0 mod 3 = 0
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 0 + 1 mod 3 = 1
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 0 + 2 mod 3 = 2
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+*** --- 0 + 3 mod 3 = 0
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) vect(0 1) .
+
+--- 1 + 0 mod 3 = 1
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 1 + 1 mod 3 = 2
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+--- 1 + 2 mod 3 = 0
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 0) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 0) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+*** --- 1 + 3 mod 3 = 1(ancilla is not zero because y=3 < N is not satisfied)
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 0) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 0) (x) vect(1 0) (x) carry-out (x) modN2 (x) vect(0 1) .
+
+
+--- 2 + 0 mod 3 = 2
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+--- 2 + 1 mod 3 = 0
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+--- 2 + 2 mod 3 = 1(ancilla is not zero because y=3 < N is not satisfied)
+red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+*** --- 2 + 3 mod 3 = 2(ancilla is not zero because y=3 < N is not satisfied)
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(0 1) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(0 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) vect(0 1) .
+
+*** --- 3 + 0 mod 3 = 3
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 1) (x) vect(0 0) (x) carry-out (x) modN2 (x) ancilla .
+*** --- 3 + 1 mod 3 = 1
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 1) (x) vect(1 0) (x) carry-out (x) modN2 (x) ancilla .
+*** --- 3 + 2 mod 3 = 2
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 1) (x) vect(0 1) (x) carry-out (x) modN2 (x) ancilla .
+*** --- 3 + 3 mod 3 = 0
+*** red ctrl-mod-add(0, 1 2, 3 4, 5, 6 7, 8 9) x (one (x) vect(1 1) (x) vect(1 1) (x) carry-out (x) modN2 (x) ancilla) == one (x) vect(1 1) (x) vect(1 1) (x)carry-out (x) modN2 (x) vect(0 1) .

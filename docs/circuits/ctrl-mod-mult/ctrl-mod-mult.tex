@@ -1,0 +1,27 @@
+\documentclass[border=2px]{standalone}
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{graphicx}
+
+\begin{document}
+\scalebox{1.0}{
+\Qcircuit @C=1.0em @R=0.2em @!R { \\
+                \nghost{{ctrl} :  } & \lstick{{ctrl} :  } & \qw & \ctrl{1} & \ctrl{1} & \qw & \ctrl{1} & \ctrl{1} & \ctrl{2} & \ctrl{2} & \qw & \ctrl{2} & \ctrl{2} & \ctrl{3} & \ctrl{3} & \qw & \ctrl{3} & \ctrl{3} & \gate{\mathrm{X}} & \ctrl{1} & \ctrl{2} & \ctrl{3} & \gate{\mathrm{X}} & \qw & \qw\\
+                \nghost{{x\_0} :  } & \lstick{{x\_0} :  } & \qw & \ctrl{11} & \ctrl{13} & \qw & \ctrl{13} & \ctrl{11} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{3} & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{x\_1} :  } & \lstick{{x\_1} :  } & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{11} & \ctrl{12} & \qw & \ctrl{12} & \ctrl{11} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{3} & \qw & \qw & \qw & \qw\\
+                \nghost{{x\_2} :  } & \lstick{{x\_2} :  } & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{8} & \ctrl{11} & \qw & \ctrl{11} & \ctrl{8} & \qw & \qw & \qw & \ctrl{3} & \qw & \qw & \qw\\
+                \nghost{{output\_0} :  } & \lstick{{output\_0} :  } & \qw & \qw & \qw & \multigate{12}{\mathrm{CtrlModAdd}}_<<<{4} & \qw & \qw & \qw & \qw & \multigate{12}{\mathrm{CtrlModAdd}}_<<<{4} & \qw & \qw & \qw & \qw & \multigate{12}{\mathrm{CtrlModAdd}}_<<<{4} & \qw & \qw & \qw & \targ & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{output\_1} :  } & \lstick{{output\_1} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{5} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{5} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{5} & \qw & \qw & \qw & \qw & \targ & \qw & \qw & \qw & \qw\\
+                \nghost{{output\_2} :  } & \lstick{{output\_2} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{6} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{6} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{6} & \qw & \qw & \qw & \qw & \qw & \targ & \qw & \qw & \qw\\
+                \nghost{{N\_0} :  } & \lstick{{N\_0} :  } & \gate{\mathrm{X}} & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{8} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{8} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{8} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{N\_1} :  } & \lstick{{N\_1} :  } & \gate{\mathrm{X}} & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{9} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{9} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{9} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{N\_2} :  } & \lstick{{N\_2} :  } & \gate{\mathrm{X}} & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{10} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{10} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{10} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc0} :  } & \lstick{{anc0} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{7} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{7} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{7} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc\_list1\_0} :  } & \lstick{{anc\_list1\_0} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{1} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{1} & \qw & \qw & \targ & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{1} & \qw & \targ & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc\_list1\_1} :  } & \lstick{{anc\_list1\_1} :  } & \qw & \targ & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{2} & \qw & \targ & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{2} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{2} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc\_list1\_2} :  } & \lstick{{anc\_list1\_2} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{3} & \qw & \qw & \targ & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{3} & \qw & \targ & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<{3} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc\_list2\_0} :  } & \lstick{{anc\_list2\_0} :  } & \qw & \qw & \targ & \ghost{\mathrm{CtrlModAdd}}_<<<{0} & \targ & \qw & \qw & \targ & \ghost{\mathrm{CtrlModAdd}}_<<<{0} & \targ & \qw & \qw & \targ & \ghost{\mathrm{CtrlModAdd}}_<<<{0} & \targ & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc\_list2\_1} :  } & \lstick{{anc\_list2\_1} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{11} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{11} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{11} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+                \nghost{{anc\_list2\_2} :  } & \lstick{{anc\_list2\_2} :  } & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{12} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{12} & \qw & \qw & \qw & \qw & \ghost{\mathrm{CtrlModAdd}}_<<<<{12} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+\\ }}
+\end{document}

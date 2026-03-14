@@ -1,0 +1,21 @@
+load ../../../src/circuits/n-swap/n-swap.maude
+load ../../../src/common/vect.maude
+
+fmod TEST_NSWAP is
+    pr N-SWAP .
+    pr VECT .
+    pr NAT .
+
+endfm
+
+--- for n=1. all cases
+red nSwap(0, 1) x (vect(0) (x) vect(1)) == vect(1) (x) vect(0) .
+red nSwap(0, 1) x (vect(1) (x) vect(0)) == vect(0) (x) vect(1) .
+red nSwap(0, 1) x (vect(0) (x) vect(0)) == vect(0) (x) vect(0) .
+red nSwap(0, 1) x (vect(1) (x) vect(1)) == vect(1) (x) vect(1) .
+
+--- for n=2. all cases
+red (nSwap(0 1, 2 3) x (vect(0 0) (x) vect(0 0)))  == vect(0 0) (x) vect(0 0) .
+red (nSwap(0 1, 2 3) x (vect(0 0) (x) vect(0 1)))  == vect(0 1) (x) vect(0 0) .
+red (nSwap(0 1, 2 3) x (vect(0 0) (x) vect(1 0)))  == vect(1 0) (x) vect(0 0) .
+red (nSwap(0 1, 2 3) x (vect(0 0) (x) vect(1 1)))  == vect(1 1) (x) vect(0 0) .

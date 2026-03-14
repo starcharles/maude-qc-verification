@@ -1,0 +1,23 @@
+\documentclass[border=2px]{standalone}
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{graphicx}
+
+\begin{document}
+\scalebox{1.0}{
+\Qcircuit @C=1.0em @R=0.8em @!R { \\
+                \nghost{{ctrl} :  } & \lstick{{ctrl} :  } & \multigate{11}{\mathrm{CtrlAdd}}_<<<{0} & \qw & \multigate{11}{\mathrm{CtrlSub}}_<<<{8} & \qw & \qw & \qw & \multigate{11}{\mathrm{CtrlSub}}_<<<{8} & \ctrl{7} & \qw & \ctrl{7} & \multigate{11}{\mathrm{CtrlAdd}}_<<<{0} & \qw & \qw\\
+                \nghost{{x0} :  } & \lstick{{x0} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{2} & \multigate{9}{\mathrm{N\_Swap}}_<<<{0} & \ghost{\mathrm{CtrlSub}}_<<<{0} & \qw & \multigate{11}{\mathrm{CtrlAdd}}_<<<{2} & \multigate{9}{\mathrm{N\_Swap}}_<<<{0} & \ghost{\mathrm{CtrlSub}}_<<<{0} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{2} & \qw & \qw\\
+                \nghost{{x1} :  } & \lstick{{x1} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{5} & \ghost{\mathrm{N\_Swap}}_<<<{1} & \ghost{\mathrm{CtrlSub}}_<<<{1} & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{5} & \ghost{\mathrm{N\_Swap}}_<<<{1} & \ghost{\mathrm{CtrlSub}}_<<<{1} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{5} & \qw & \qw\\
+                \nghost{{x2} :  } & \lstick{{x2} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{7} & \ghost{\mathrm{N\_Swap}}_<<<{2} & \ghost{\mathrm{CtrlSub}}_<<<{2} & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{7} & \ghost{\mathrm{N\_Swap}}_<<<{2} & \ghost{\mathrm{CtrlSub}}_<<<{2} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{7} & \qw & \qw\\
+                \nghost{{y0} :  } & \lstick{{y0} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{1} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{3} & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{1} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{3} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{1} & \qw & \qw\\
+                \nghost{{y1} :  } & \lstick{{y1} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{4} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{4} & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{4} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{4} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{4} & \qw & \qw\\
+                \nghost{{y2} :  } & \lstick{{y2} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{6} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{5} & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{6} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{5} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{6} & \qw & \qw\\
+                \nghost{{carry\_out} :  } & \lstick{{carry\_out} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{8} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{7} & \ctrl{5} & \ghost{\mathrm{CtrlAdd}}_<<<{8} & \ghost{\mathrm{N\_Swap}} & \ghost{\mathrm{CtrlSub}}_<<<{7} & \targ & \ctrl{5} & \targ & \ghost{\mathrm{CtrlAdd}}_<<<{8} & \qw & \qw\\
+                \nghost{{n0} :  } & \lstick{{n0} :  } & \ghost{\mathrm{CtrlAdd}} & \ghost{\mathrm{N\_Swap}}_<<<{3} & \ghost{\mathrm{CtrlSub}} & \qw & \ghost{\mathrm{CtrlAdd}} & \ghost{\mathrm{N\_Swap}}_<<<{3} & \ghost{\mathrm{CtrlSub}} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}} & \qw & \qw\\
+                \nghost{{n1} :  } & \lstick{{n1} :  } & \ghost{\mathrm{CtrlAdd}} & \ghost{\mathrm{N\_Swap}}_<<<{4} & \ghost{\mathrm{CtrlSub}} & \qw & \ghost{\mathrm{CtrlAdd}} & \ghost{\mathrm{N\_Swap}}_<<<{4} & \ghost{\mathrm{CtrlSub}} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}} & \qw & \qw\\
+                \nghost{{n2} :  } & \lstick{{n2} :  } & \ghost{\mathrm{CtrlAdd}} & \ghost{\mathrm{N\_Swap}}_<<<{5} & \ghost{\mathrm{CtrlSub}} & \qw & \ghost{\mathrm{CtrlAdd}} & \ghost{\mathrm{N\_Swap}}_<<<{5} & \ghost{\mathrm{CtrlSub}} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}} & \qw & \qw\\
+                \nghost{{anc1} :  } & \lstick{{anc1} :  } & \ghost{\mathrm{CtrlAdd}}_<<<{3} & \qw & \ghost{\mathrm{CtrlSub}}_<<<{6} & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{3} & \qw & \ghost{\mathrm{CtrlSub}}_<<<{6} & \qw & \qw & \qw & \ghost{\mathrm{CtrlAdd}}_<<<{3} & \qw & \qw\\
+                \nghost{{anc2} :  } & \lstick{{anc2} :  } & \qw & \qw & \qw & \targ & \ghost{\mathrm{CtrlAdd}}_<<<{0} & \qw & \qw & \qw & \targ & \qw & \qw & \qw & \qw\\
+\\ }}
+\end{document}

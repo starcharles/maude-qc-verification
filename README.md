@@ -10,7 +10,11 @@
     - MAT: Matrix operations in qunatum mechanics.
     - QC: Quantum Computing basic behaviors.
 
-## Quantum Circuits and Common Functions
+## Quantum Circuit List
+
+[Quantum Circuit List](./src/circuits/README.md)
+
+## Structure of Quantum Circuits and Common Functions Directory
 
 - Quantum circuits and common functions are located at `src`.
 

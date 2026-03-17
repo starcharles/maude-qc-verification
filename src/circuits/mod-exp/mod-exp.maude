@@ -42,7 +42,7 @@ fmod MOD-EXP is
             --- ABL: BitList for current a^{2^i} (updated each iteration)
             --- NBL: BitList for N (constant)
     
-    --- Recursive case: process x bits from LSB to MSB
+    --- mod-exp
     eq [mod-exp] : mod-exp(X0 XL, OUTLIST, TMPLIST, NL, ANCLIST, ABL, NBL) = 
         (mod-exp(XL, OUTLIST, TMPLIST, NL, ANCLIST, bmod*(ABL, ABL, NBL), NBL))
         x 
